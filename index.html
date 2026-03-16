@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACWR Tracker MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>ACWR Tracker</h1>
+      <p class="subtitle">Контроль тренировочной нагрузки и риска перегруза</p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>1) Ввод тренировок</h2>
+        <form id="workout-form" class="form-row">
+          <label>
+            Дата
+            <input type="date" id="date" required />
+          </label>
+          <label>
+            Длительность (мин)
+            <input type="number" id="duration" min="1" step="1" required />
+          </label>
+          <label>
+            RPE (1-10)
+            <input type="number" id="rpe" min="1" max="10" step="1" required />
+          </label>
+          <button type="submit">Добавить тренировку</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Длительность</th>
+              <th>RPE</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody id="workouts-body"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>2) Дашборд</h2>
+        <div class="kpi-row">
+          <div>
+            <p class="label">Текущий ACWR</p>
+            <p id="acwr-value" class="acwr-value">—</p>
+          </div>
+          <div id="status-pill" class="pill neutral">Недостаточно данных</div>
+        </div>
+        <p id="quality-note" class="note"></p>
+        <p id="today-limit" class="limit"></p>
+
+        <h3>Дневная нагрузка (42 дня)</h3>
+        <canvas id="load-chart" width="820" height="220"></canvas>
+
+        <h3>Линия ACWR</h3>
+        <canvas id="acwr-chart" width="820" height="220"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>3) Рекомендация</h2>
+        <p id="recommendation">Добавьте данные тренировок, чтобы получить рекомендацию.</p>
+
+        <h3>What-if сценарий (на сегодня)</h3>
+        <div class="what-if">
+          <label>
+            Длительность: <span id="whatif-duration-value">45</span> мин
+            <input id="whatif-duration" type="range" min="0" max="180" step="5" value="45" />
+          </label>
+          <label>
+            RPE: <span id="whatif-rpe-value">5</span>
+            <input id="whatif-rpe" type="range" min="1" max="10" step="1" value="5" />
+          </label>
+        </div>
+        <p id="whatif-result" class="whatif-result">Прогноз ACWR: —</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
